@@ -65,6 +65,9 @@
     .icon-seat { color: #ffb082; }
     .icon-quiz { color: #74dfcc; }
     .icon-clock { color: #a9a9f7; }
+    .icon-groups { color: #ffcb70; }
+    .icon-classroom { color: #8bc5ff; }
+    .icon-services { color: #ff9fbc; }
     .arrow { position: absolute; top: 8px; right: 12px; color: #a9a9f7; font-size: 1.2rem; }
     footer { margin-top: 30px; color: #858b9d; font-size: .85rem; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
@@ -96,9 +99,24 @@
           <span>Hodiny</span>
         </span>
       </div>
-      <div class="link" aria-hidden="true"></div>
-      <div class="link" aria-hidden="true"></div>
-      <div class="link" aria-hidden="true"></div>
+      <div class="link">
+        <span class="link-content">
+          <svg class="icon icon-groups" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="currentColor" fill-opacity=".2"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z" fill="currentColor" fill-opacity=".2"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z"/></svg>
+          <span>Skupiny</span>
+        </span>
+      </div>
+      <div class="link">
+        <span class="link-content">
+          <svg class="icon icon-classroom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" fill-opacity=".15"/><path d="M8 8h8M8 12h3m-3 4h3m4-1.5a2 2 0 1 0-2-2m2 2v1.5h2"/></svg>
+          <span>Classroom</span>
+        </span>
+      </div>
+      <div class="link">
+        <span class="link-content">
+          <svg class="icon icon-services" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 3 7 7m-2-9 4 4-9 9-4-4z" fill="currentColor" fill-opacity=".2"/><path d="m10 11-2 2m-5 8 5-5m-4 7 5-5m-1 6 5-5"/></svg>
+          <span>Třídní služby</span>
+        </span>
+      </div>
     </nav>
     <footer>Jednoduchý rozcestník. Vše důležité na jednom místě.<br>© Michal Zeidler 2026</footer>
   </main>
