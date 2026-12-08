@@ -64,6 +64,7 @@
     .icon { width: clamp(40px, 6vw, 60px); height: clamp(40px, 6vw, 60px); }
     .icon-seat { color: #ffb082; }
     .icon-quiz { color: #74dfcc; }
+    .icon-clock { color: #a9a9f7; }
     .arrow { position: absolute; top: 8px; right: 12px; color: #a9a9f7; font-size: 1.2rem; }
     footer { margin-top: 30px; color: #858b9d; font-size: .85rem; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
@@ -89,7 +90,12 @@
         </span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-      <div class="link" aria-hidden="true"></div>
+      <div class="link">
+        <span class="link-content">
+          <svg class="icon icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2"/><path d="M12 7v5l3 2"/></svg>
+          <span>Hodiny</span>
+        </span>
+      </div>
       <div class="link" aria-hidden="true"></div>
       <div class="link" aria-hidden="true"></div>
       <div class="link" aria-hidden="true"></div>
