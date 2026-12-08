@@ -4,7 +4,7 @@ Jednoduchý osobní rozcestník jako statická webová stránka.
 
 ## Úprava obsahu
 
-Otevři `index.html` a změň `[Tvoje jméno]`, text úvodu a odkazy v části `<nav>`. Stránka nepoužívá žádné externí knihovny.
+Otevři `index.html` a uprav text úvodu a odkazy v části `<nav>`. Prázdné dlaždice můžeš nahradit dalšími odkazy podle vzoru existujících dlaždic. Stránka nepoužívá žádné externí knihovny.
 
 ## Publikování přes GitHub Pages
 
