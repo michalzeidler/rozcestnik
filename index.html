@@ -59,7 +59,7 @@
     }
     a.link:hover { transform: translateY(-2px); border-color: #9c9cf5; background: rgb(255 255 255 / 8%); }
     .link:focus-visible { outline: 3px solid #a9a9f7; outline-offset: 3px; }
-    .link-content { display: grid; grid-template-rows: auto minmax(3.75em, auto); justify-items: center; gap: clamp(8px, 1.5vw, 16px); }
+    .link-content { display: flex; flex-direction: column; align-items: center; min-width: 0; gap: clamp(8px, 1.5vw, 16px); }
     .icon { width: clamp(40px, 6vw, 60px); height: clamp(40px, 6vw, 60px); }
     .icon-seat { color: #ffb082; }
     .icon-quiz { color: #74dfcc; }
