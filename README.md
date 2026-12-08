@@ -1,27 +1,23 @@
-TO-DO
+# Rozcestník
 
-Přidat projekt B (navazující stránky), připojit na Supabase projektu A (zasedák)
-**Synchronizace přes Edge Functions a Webhooky**
-při registraci v Projektu A okamžitě a na pozadí vytvořil identický záznam v auth.users v Projektu B (se stejným UUID):
-	1. V Projektu A nastavíš Database Webhook, který se spustí pokaždé, když vznikne nový řádek v tabulce auth.users.
-	2. Webhook zavolá Supabase Edge Function.
-	3. Tato funkce použije service_role klíč Projektu B a přes Admin API (supabase.auth.admin.createUser()) v něm uživatele tiše založí se stejným ID i e-mailem.
+Statický Vite web nasazovaný na `https://michalzeidler.github.io/rozcestnik/`. Přihlašuje přes stejný Supabase projekt jako aplikace Skupiny, Classroom a Třídní služby.
 
+## Připojení k Supabase
 
-HODINY
-- hodiny (aktuální čas)
-- stopky
-- časovač
-- stanoviště (časovač + pauza na protočení)
+V GitHub repozitáři otevřete **Settings → Secrets and variables → Actions → Variables** a vytvořte:
 
-SKUPINY (ikona dětí)
-- losování
-- generátor (podle počtu žáků, podle počtu skupin)
-- rozdělení do dvojic
-- 
+- `VITE_SUPABASE_URL` – Project URL ze Supabase projektu `rozcestnik`
+- `VITE_SUPABASE_ANON_KEY` – veřejný anon/publishable klíč (nikdy service-role klíč)
 
-CLASSROOM
-- kopie
+Workflow sestaví web při pushi do `main` a publikuje vygenerované soubory do kořene větve `main`, což zachovává aktuální GitHub Pages konfiguraci **Deploy from branch → main → /(root)**. Workflow potřebuje oprávnění Actions zapisovat do repozitáře; pokud build projde, ale publikování selže, zkontrolujte **Settings → Actions → General → Workflow permissions** a povolte read/write oprávnění.
 
-TURNAJ
-TŘIDNÍ SLUŽBY
+V Supabase **Authentication → URL Configuration** ponechte Site URL `https://michalzeidler.github.io/rozcestnik/` a přidejte do Redirect URLs také:
+
+```text
+https://michalzeidler.github.io/rozcestnik/**
+https://michalzeidler.github.io/skupiny/**
+https://michalzeidler.github.io/classroom/**
+https://michalzeidler.github.io/sluzby/**
+```
+
+Web používá stejné cookie storage jako ostatní tři aplikace. Díky `Path=/` a společnému hostu se přihlášení sdílí mezi těmito stránkami. Uživatelské účty se vytvářejí v Supabase **Authentication → Users**; tato stránka sama veřejnou registraci nenabízí.

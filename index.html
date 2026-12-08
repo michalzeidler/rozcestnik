@@ -71,11 +71,59 @@
     .lock { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; color: #ffcb70; }
     .lock-seat { color: #ff5c69; }
     footer { margin-top: 30px; color: #858b9d; font-size: .85rem; }
+    [hidden] { display: none !important; }
+    .auth-panel {
+      width: min(100%, 420px);
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 38px);
+      border: 1px solid #34394b;
+      border-radius: 18px;
+      background: rgb(255 255 255 / 5%);
+      text-align: left;
+    }
+    .auth-panel h1 { font-size: clamp(2rem, 8vw, 3rem); }
+    .auth-panel p { color: #b6bac9; line-height: 1.5; }
+    .auth-panel form { display: grid; gap: 10px; margin-top: 22px; }
+    .auth-panel label { margin-top: 5px; color: #e4e6ef; font-size: .9rem; font-weight: 650; }
+    .auth-panel input {
+      width: 100%; padding: 12px 13px; border: 1px solid #454b60;
+      border-radius: 9px; background: #171b27; color: #f5f6fa;
+    }
+    .auth-panel button, .signout {
+      cursor: pointer; border: 0; border-radius: 9px; padding: 12px 16px;
+      background: #7777e8; color: white; font: inherit; font-weight: 700;
+    }
+    .auth-panel button:disabled { cursor: wait; opacity: .65; }
+    .auth-error { color: #ff9aa2 !important; }
+    .auth-note { font-size: .85rem; }
+    .user-bar {
+      display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+      gap: 12px; margin: 0 0 26px; color: #b6bac9; font-size: .9rem;
+    }
+    .signout { padding: 9px 13px; background: #34394b; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
+  <script type="module" crossorigin src="/rozcestnik/assets/index-DLUsfq7h.js"></script>
 </head>
 <body>
-  <main>
+  <section id="auth-panel" class="auth-panel" aria-labelledby="auth-title">
+    <p class="eyebrow">ROZCESTNÍK</p>
+    <h1 id="auth-title">Přihlášení</h1>
+    <p id="auth-message">Ověřuji přihlášení…</p>
+    <form id="login-form" hidden>
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Heslo</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <p id="auth-error" class="auth-error" role="alert" hidden></p>
+      <button id="login-button" type="submit">Přihlásit se</button>
+    </form>
+  </section>
+  <main id="dashboard" hidden>
+    <div class="user-bar">
+      <span>Přihlášen/a: <strong id="user-email"></strong></span>
+      <button id="signout-button" class="signout" type="button">Odhlásit se</button>
+    </div>
     <p class="eyebrow">Vítej v rozcestníku.</p>
   
     <p class="intro">Vyber si, kterou stránku chceš navštívit.</p>
