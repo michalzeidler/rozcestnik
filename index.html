@@ -21,27 +21,29 @@
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 32px 20px;
+      padding: clamp(20px, 4vw, 40px) clamp(12px, 4vw, 32px);
       background: radial-gradient(ellipse at 50% 0%, #272a43 0, #10131c 58%);
     }
-    main { width: min(100%, 720px); }
+    main { width: min(100%, 900px); text-align: center; }
     .eyebrow {
       margin: 0 0 14px;
       color: #a9a9f7;
-      font-size: .78rem;
+      font-size: clamp(1rem, 3vw, 1.4rem);
       font-weight: 700;
       letter-spacing: .16em;
       text-transform: uppercase;
     }
     h1 { margin: 0; font-size: clamp(2.6rem, 9vw, 4.4rem); line-height: 1.04; letter-spacing: -.06em; }
-    .intro { margin: 18px 0 30px; color: #b6bac9; font-size: 1.05rem; line-height: 1.7; }
-    .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .intro { margin: 18px 0 30px; color: #b6bac9; font-size: clamp(1.15rem, 3.5vw, 1.4rem); line-height: 1.5; }
+    .links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); }
     .link {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: clamp(160px, 30vw, 200px);
+      width: 100%;
+      aspect-ratio: 1 / .85;
+      min-height: 150px;
       padding: 20px 6px;
       border: 1px solid #34394b;
       border-radius: 16px;
@@ -57,8 +59,8 @@
     }
     a.link:hover { transform: translateY(-2px); border-color: #9c9cf5; background: rgb(255 255 255 / 8%); }
     .link:focus-visible { outline: 3px solid #a9a9f7; outline-offset: 3px; }
-    .link-content { display: grid; grid-template-rows: 48px 3em; justify-items: center; gap: 12px; }
-    .icon { width: 48px; height: 48px; }
+    .link-content { display: grid; grid-template-rows: auto minmax(3.75em, auto); justify-items: center; gap: clamp(8px, 1.5vw, 16px); }
+    .icon { width: clamp(40px, 6vw, 60px); height: clamp(40px, 6vw, 60px); }
     .icon-seat { color: #ffb082; }
     .icon-quiz { color: #74dfcc; }
     .arrow { position: absolute; top: 8px; right: 12px; color: #a9a9f7; font-size: 1.2rem; }
