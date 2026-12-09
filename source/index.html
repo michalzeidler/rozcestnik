@@ -22,10 +22,76 @@
       margin: 0;
       display: grid;
       place-items: center;
-      padding: clamp(20px, 4vw, 40px) clamp(12px, 4vw, 32px);
+      padding: 72px clamp(12px, 4vw, 32px) clamp(20px, 4vw, 40px);
       background: radial-gradient(ellipse at 50% 0%, #272a43 0, #10131c 58%);
     }
     main { width: min(100%, 900px); text-align: center; }
+    .auth-button {
+      position: fixed;
+      top: 20px;
+      right: clamp(12px, 4vw, 32px);
+      z-index: 1;
+      padding: 10px 16px;
+      border: 1px solid #555b76;
+      border-radius: 10px;
+      background: #25283a;
+      color: #f5f6fa;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .auth-button:hover { border-color: #a9a9f7; background: #30334a; }
+    .auth-button:focus-visible, .dialog-close:focus-visible, .auth-submit:focus-visible {
+      outline: 3px solid #a9a9f7;
+      outline-offset: 3px;
+    }
+    .auth-dialog {
+      width: min(420px, calc(100% - 32px));
+      padding: 28px;
+      border: 1px solid #454a60;
+      border-radius: 18px;
+      background: #191c29;
+      color: #f5f6fa;
+      box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
+    }
+    .auth-dialog::backdrop { background: rgb(5 7 12 / 72%); backdrop-filter: blur(4px); }
+    .auth-dialog h2 { margin: 0 36px 8px 0; font-size: 1.5rem; }
+    .auth-dialog p { color: #b6bac9; }
+    .dialog-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      border: 0;
+      background: transparent;
+      color: #b6bac9;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    .auth-form { display: grid; gap: 14px; margin-top: 20px; text-align: left; }
+    .auth-form label { display: grid; gap: 6px; color: #c8cada; font-size: .9rem; }
+    .auth-form input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #454a60;
+      border-radius: 9px;
+      background: #10131c;
+      color: #f5f6fa;
+      font: inherit;
+    }
+    .auth-form input:focus-visible { outline: 2px solid #a9a9f7; outline-offset: 2px; }
+    .auth-submit {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 9px;
+      background: #7777dc;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-submit:disabled { cursor: wait; opacity: .7; }
+    .auth-message { min-height: 1.4em; margin: 14px 0 0; font-size: .9rem; }
+    .auth-message[role="alert"] { color: #ff9fbc; }
     .eyebrow {
       margin: 0 0 14px;
       color: #a9a9f7;
@@ -75,6 +141,23 @@
   </style>
 </head>
 <body>
+  <button class="auth-button" id="auth-button" type="button">Přihlášení</button>
+  <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <button class="dialog-close" id="dialog-close" type="button" aria-label="Zavřít">&times;</button>
+    <h2 id="auth-title">Přihlášení</h2>
+    <p id="auth-description">Přihlaste se pomocí svého e-mailu a hesla.</p>
+    <form class="auth-form" id="auth-form">
+      <label for="auth-email">E-mail
+        <input id="auth-email" name="email" type="email" autocomplete="username" required>
+      </label>
+      <label for="auth-password">Heslo
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="auth-submit" id="auth-submit" type="submit">Přihlásit se</button>
+    </form>
+    <button class="auth-submit" id="auth-signout" type="button" hidden>Odhlásit se</button>
+    <p class="auth-message" id="auth-message" aria-live="polite"></p>
+  </dialog>
   <main id="dashboard">
     <p class="eyebrow">Vítej v rozcestníku.</p>
   
@@ -123,5 +206,6 @@
     </nav>
     <footer>Jednoduchý rozcestník. Vše důležité na jednom místě.<br>© Michal Zeidler 2026</footer>
   </main>
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
