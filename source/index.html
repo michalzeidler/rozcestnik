@@ -69,12 +69,80 @@
     .icon-classroom { color: #8bc5ff; }
     .icon-services { color: #ff9fbc; }
     .lock { position: absolute; top: 12px; right: 12px; width: 20px; height: 20px; color: #ffcb70; }
+    .lock.is-unlocked { color: #6de0a9; }
     .lock-seat { color: #ff5c69; }
     footer { margin-top: 30px; color: #858b9d; font-size: .85rem; }
+    .auth-toggle {
+      position: fixed;
+      top: 16px;
+      right: clamp(12px, 4vw, 32px);
+      z-index: 2;
+      padding: 10px 15px;
+      border: 1px solid #454b60;
+      border-radius: 9px;
+      background: #202536;
+      color: #f5f6fa;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .auth-toggle:hover { border-color: #9c9cf5; }
+    .auth-toggle:focus-visible, .auth-dialog button:focus-visible, .auth-dialog input:focus-visible {
+      outline: 3px solid #a9a9f7;
+      outline-offset: 3px;
+    }
+    .auth-dialog {
+      position: relative;
+      width: min(calc(100% - 32px), 420px);
+      max-width: 420px;
+      padding: clamp(24px, 5vw, 38px);
+      border: 1px solid #454b60;
+      border-radius: 18px;
+      background: #171b27;
+      color: #f5f6fa;
+    }
+    .auth-dialog::backdrop { background: rgb(5 7 12 / 72%); }
+    .auth-dialog h2 { margin: 0; font-size: 1.8rem; }
+    .auth-dialog p { color: #b6bac9; line-height: 1.5; }
+    .auth-dialog form { display: grid; gap: 10px; margin-top: 22px; }
+    .auth-dialog label { margin-top: 5px; color: #e4e6ef; font-size: .9rem; font-weight: 650; }
+    .auth-dialog input {
+      width: 100%; padding: 12px 13px; border: 1px solid #454b60;
+      border-radius: 9px; background: #10131c; color: #f5f6fa; font: inherit;
+    }
+    .auth-dialog button {
+      cursor: pointer; border: 0; border-radius: 9px; padding: 12px 16px;
+      background: #7777e8; color: white; font: inherit; font-weight: 700;
+    }
+    .auth-dialog button:disabled { cursor: wait; opacity: .65; }
+    .auth-dialog .auth-close {
+      position: absolute; top: 10px; right: 10px; padding: 5px 10px;
+      background: transparent; color: #b6bac9; font-size: 1.4rem;
+    }
+    .auth-dialog .auth-error { color: #ff9aa2; }
+    .auth-dialog [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
+  <button id="auth-toggle" class="auth-toggle" type="button" aria-haspopup="dialog" aria-controls="auth-dialog">
+    Přihlásit se
+  </button>
+  <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
+    <button id="auth-close" class="auth-close" type="button" aria-label="Zavřít">×</button>
+    <p class="eyebrow">ROZCESTNÍK</p>
+    <h2 id="auth-title">Přihlášení</h2>
+    <p id="auth-user" hidden></p>
+    <form id="login-form">
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Heslo</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button id="login-button" type="submit">Přihlásit se</button>
+    </form>
+    <p id="auth-error" class="auth-error" role="alert" hidden></p>
+    <button id="signout-button" type="button" hidden>Odhlásit se</button>
+  </dialog>
   <main id="dashboard">
     <p class="eyebrow">Vítej v rozcestníku.</p>
   
@@ -99,29 +167,30 @@
           <span>Hodiny</span>
         </span>
       </div>
-      <div class="link">
+      <a class="link" href="https://michalzeidler.github.io/skupiny/" target="_blank" rel="noopener noreferrer">
         <span class="link-content">
           <svg class="icon icon-groups" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="currentColor" fill-opacity=".2"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z" fill="currentColor" fill-opacity=".2"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z"/></svg>
           <span>Skupiny</span>
         </span>
-        <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
-      </div>
-      <div class="link">
+        <svg class="lock" data-lock role="img" aria-label="Vyžaduje přihlášení" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path data-lock-shackle d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+      </a>
+      <a class="link" href="https://michalzeidler.github.io/classroom/" target="_blank" rel="noopener noreferrer">
         <span class="link-content">
           <svg class="icon icon-classroom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" fill-opacity=".15"/><path d="M8 8h8M8 12h3m-3 4h3m4-1.5a2 2 0 1 0-2-2m2 2v1.5h2"/></svg>
           <span>Classroom</span>
         </span>
-        <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
-      </div>
-      <div class="link">
+        <svg class="lock" data-lock role="img" aria-label="Vyžaduje přihlášení" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path data-lock-shackle d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+      </a>
+      <a class="link" href="https://michalzeidler.github.io/sluzby/" target="_blank" rel="noopener noreferrer">
         <span class="link-content">
           <svg class="icon icon-services" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="8.5" r="3" fill="currentColor" fill-opacity=".2"/><path d="M3 22v-2a6 6 0 0 1 8.5-5.3M9 15l3-3 2-4"/><path d="m18 2.5 1.2 2.7 2.8.3-2.1 1.9.6 2.8L18 8.7l-2.5 1.5.6-2.8L14 5.5l2.8-.3z" fill="currentColor" fill-opacity=".35"/></svg>
           <span>Třídní služby</span>
         </span>
-        <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
-      </div>
+        <svg class="lock" data-lock role="img" aria-label="Vyžaduje přihlášení" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path data-lock-shackle d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+      </a>
     </nav>
     <footer>Jednoduchý rozcestník. Vše důležité na jednom místě.<br>© Michal Zeidler 2026</footer>
   </main>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
