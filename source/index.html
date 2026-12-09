@@ -25,7 +25,7 @@
       padding: clamp(20px, 4vw, 40px) clamp(12px, 4vw, 32px);
       background: radial-gradient(ellipse at 50% 0%, #272a43 0, #10131c 58%);
     }
-    main { width: min(100%, 900px); text-align: center; }
+    main { width: min(100%, 900px); margin-top: 54px; text-align: center; }
     .eyebrow {
       margin: 0 0 14px;
       color: #a9a9f7;
@@ -72,16 +72,27 @@
     .lock-seat { color: #ff5c69; }
     footer { margin-top: 30px; color: #858b9d; font-size: .85rem; }
     [hidden] { display: none !important; }
+    .account-area {
+      position: fixed;
+      z-index: 2;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
     .auth-panel {
-      width: min(100%, 420px);
-      margin: 0 auto;
-      padding: clamp(24px, 5vw, 38px);
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(360px, calc(100vw - 32px));
+      padding: 20px;
       border: 1px solid #34394b;
       border-radius: 18px;
-      background: rgb(255 255 255 / 5%);
+      background: #1b1f2c;
+      box-shadow: 0 12px 36px rgb(0 0 0 / 35%);
       text-align: left;
     }
-    .auth-panel h1 { font-size: clamp(2rem, 8vw, 3rem); }
     .auth-panel p { color: #b6bac9; line-height: 1.5; }
     .auth-panel form { display: grid; gap: 10px; margin-top: 22px; }
     .auth-panel label { margin-top: 5px; color: #e4e6ef; font-size: .9rem; font-weight: 650; }
@@ -89,7 +100,7 @@
       width: 100%; padding: 12px 13px; border: 1px solid #454b60;
       border-radius: 9px; background: #171b27; color: #f5f6fa;
     }
-    .auth-panel button, .signout {
+    .auth-panel button, .signout, .login-toggle {
       cursor: pointer; border: 0; border-radius: 9px; padding: 12px 16px;
       background: #7777e8; color: white; font: inherit; font-weight: 700;
     }
@@ -97,37 +108,46 @@
     .auth-error { color: #ff9aa2 !important; }
     .auth-note { font-size: .85rem; }
     .user-bar {
-      display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
-      gap: 12px; margin: 0 0 26px; color: #b6bac9; font-size: .9rem;
+      display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap;
+      gap: 12px; color: #b6bac9; font-size: .9rem;
     }
     .signout { padding: 9px 13px; background: #34394b; }
+    .auth-hint { margin: -14px 0 24px; color: #858b9d; font-size: .9rem; }
+    @media (max-width: 520px) {
+      body { padding-top: 76px; }
+      main { margin-top: 0; }
+      .account-area { top: 12px; right: 12px; }
+      .user-bar { max-width: calc(100vw - 24px); font-size: .8rem; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
   </style>
 </head>
 <body>
-  <section id="auth-panel" class="auth-panel" aria-labelledby="auth-title">
-    <p class="eyebrow">ROZCESTNÍK</p>
-    <h1 id="auth-title">Přihlášení</h1>
-    <p id="auth-message">Ověřuji přihlášení…</p>
-    <form id="login-form" hidden>
-      <label for="email">E-mail</label>
-      <input id="email" name="email" type="email" autocomplete="email" required>
-      <label for="password">Heslo</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required>
-      <p id="auth-error" class="auth-error" role="alert" hidden></p>
-      <button id="login-button" type="submit">Přihlásit se</button>
-    </form>
-  </section>
-  <main id="dashboard" hidden>
-    <div class="user-bar">
+  <header class="account-area">
+    <button id="login-toggle" class="login-toggle" type="button" aria-expanded="false" aria-controls="auth-panel">Přihlásit se</button>
+    <section id="auth-panel" class="auth-panel" aria-label="Přihlášení" hidden>
+      <p id="auth-message" class="auth-note">Přihlaste se účtem pro školní aplikace.</p>
+      <form id="login-form" hidden>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <label for="password">Heslo</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <p id="auth-error" class="auth-error" role="alert" hidden></p>
+        <button id="login-button" type="submit">Přihlásit se</button>
+      </form>
+    </section>
+    <div id="user-bar" class="user-bar" hidden>
       <span>Přihlášen/a: <strong id="user-email"></strong></span>
       <button id="signout-button" class="signout" type="button">Odhlásit se</button>
     </div>
+  </header>
+  <main id="dashboard">
     <p class="eyebrow">Vítej v rozcestníku.</p>
   
     <p class="intro">Vyber si, kterou stránku chceš navštívit.</p>
+    <p id="auth-hint" class="auth-hint">Přihlášením se zpřístupní další odkazy.</p>
     <nav class="links" aria-label="Důležité odkazy">
-      <a class="link" href="https://michalzeidler.github.io/zasedak/" target="_blank" rel="noopener noreferrer">
+      <a class="link private-content" href="https://michalzeidler.github.io/zasedak/" target="_blank" rel="noopener noreferrer" hidden>
         <span class="link-content">
           <svg class="icon icon-seat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="4" width="8" height="8" rx="1" fill="currentColor" fill-opacity=".2"/><path d="M6 13h12M8 12v4m8-4v4M6 20l2-4m10 4-2-4"/></svg>
           <span>Zasedák</span>
@@ -146,21 +166,21 @@
           <span>Hodiny</span>
         </span>
       </div>
-      <div class="link">
+      <div class="link private-content" hidden>
         <span class="link-content">
           <svg class="icon icon-groups" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="currentColor" fill-opacity=".2"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z" fill="currentColor" fill-opacity=".2"/><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z"/></svg>
           <span>Skupiny</span>
         </span>
         <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
       </div>
-      <div class="link">
+      <div class="link private-content" hidden>
         <span class="link-content">
           <svg class="icon icon-classroom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" fill-opacity=".15"/><path d="M8 8h8M8 12h3m-3 4h3m4-1.5a2 2 0 1 0-2-2m2 2v1.5h2"/></svg>
           <span>Classroom</span>
         </span>
         <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2" fill="currentColor" fill-opacity=".2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
       </div>
-      <div class="link">
+      <div class="link private-content" hidden>
         <span class="link-content">
           <svg class="icon icon-services" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="8.5" r="3" fill="currentColor" fill-opacity=".2"/><path d="M3 22v-2a6 6 0 0 1 8.5-5.3M9 15l3-3 2-4"/><path d="m18 2.5 1.2 2.7 2.8.3-2.1 1.9.6 2.8L18 8.7l-2.5 1.5.6-2.8L14 5.5l2.8-.3z" fill="currentColor" fill-opacity=".35"/></svg>
           <span>Třídní služby</span>

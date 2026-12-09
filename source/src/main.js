@@ -71,32 +71,57 @@ const cookieStorage = {
 
 const authPanel = document.querySelector("#auth-panel");
 const authMessage = document.querySelector("#auth-message");
+const loginToggle = document.querySelector("#login-toggle");
 const loginForm = document.querySelector("#login-form");
 const loginButton = document.querySelector("#login-button");
 const authError = document.querySelector("#auth-error");
-const dashboard = document.querySelector("#dashboard");
+const authHint = document.querySelector("#auth-hint");
+const privateContent = [...document.querySelectorAll(".private-content")];
+const userBar = document.querySelector("#user-bar");
 const userEmail = document.querySelector("#user-email");
 const signoutButton = document.querySelector("#signout-button");
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
+function setPrivateContentVisible(visible) {
+  privateContent.forEach((element) => {
+    element.hidden = !visible;
+    const lock = element.querySelector(".lock, .lock-seat");
+    if (lock) lock.hidden = visible;
+  });
+  authHint.hidden = visible;
+}
+
 function showSignedIn(session) {
+  setPrivateContentVisible(true);
   authPanel.hidden = true;
-  dashboard.hidden = false;
+  loginToggle.hidden = true;
+  loginToggle.setAttribute("aria-expanded", "false");
+  userBar.hidden = false;
   userEmail.textContent = session.user.email ?? "";
+  authError.hidden = true;
 }
 
 function showSignedOut(message = "") {
-  dashboard.hidden = true;
-  authPanel.hidden = false;
+  setPrivateContentVisible(false);
+  userBar.hidden = true;
+  loginToggle.hidden = false;
+  authPanel.hidden = !message;
+  loginToggle.setAttribute("aria-expanded", String(Boolean(message)));
   authMessage.textContent = message || "Přihlaste se účtem pro školní aplikace.";
-  loginForm.hidden = false;
+  authError.hidden = true;
 }
+
+loginToggle.addEventListener("click", () => {
+  authPanel.hidden = !authPanel.hidden;
+  loginToggle.setAttribute("aria-expanded", String(!authPanel.hidden));
+});
 
 if (!supabaseUrl || !supabaseAnonKey) {
   authMessage.textContent =
     "Aplikace ještě není připojena. Nastavte VITE_SUPABASE_URL a VITE_SUPABASE_ANON_KEY v GitHub Actions variables.";
 } else {
+  loginForm.hidden = false;
   const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     auth: {
       storage: cookieStorage,
@@ -121,6 +146,8 @@ if (!supabaseUrl || !supabaseAnonKey) {
     if (error) {
       authError.textContent = error.message;
       authError.hidden = false;
+      authPanel.hidden = false;
+      loginToggle.setAttribute("aria-expanded", "true");
     }
     loginButton.disabled = false;
     loginButton.textContent = "Přihlásit se";
@@ -132,6 +159,7 @@ if (!supabaseUrl || !supabaseAnonKey) {
     if (error) {
       authError.textContent = error.message;
       authError.hidden = false;
+      authPanel.hidden = false;
     }
     signoutButton.disabled = false;
   });
