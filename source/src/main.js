@@ -75,25 +75,23 @@ const loginToggle = document.querySelector("#login-toggle");
 const loginForm = document.querySelector("#login-form");
 const loginButton = document.querySelector("#login-button");
 const authError = document.querySelector("#auth-error");
-const authHint = document.querySelector("#auth-hint");
-const privateContent = [...document.querySelectorAll(".private-content")];
+const gatedLocks = [...document.querySelectorAll(".lock-gated")];
 const userBar = document.querySelector("#user-bar");
 const userEmail = document.querySelector("#user-email");
 const signoutButton = document.querySelector("#signout-button");
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-function setPrivateContentVisible(visible) {
-  privateContent.forEach((element) => {
-    element.hidden = !visible;
-    const lock = element.querySelector(".lock, .lock-seat");
-    if (lock) lock.hidden = visible;
+function setGatedLocksUnlocked(unlocked) {
+  gatedLocks.forEach((lock) => {
+    lock.classList.toggle("unlocked", unlocked);
+    lock.querySelector(".lock-closed").hidden = unlocked;
+    lock.querySelector(".lock-open").hidden = !unlocked;
   });
-  authHint.hidden = visible;
 }
 
 function showSignedIn(session) {
-  setPrivateContentVisible(true);
+  setGatedLocksUnlocked(true);
   authPanel.hidden = true;
   loginToggle.hidden = true;
   loginToggle.setAttribute("aria-expanded", "false");
@@ -103,7 +101,7 @@ function showSignedIn(session) {
 }
 
 function showSignedOut(message = "") {
-  setPrivateContentVisible(false);
+  setGatedLocksUnlocked(false);
   userBar.hidden = true;
   loginToggle.hidden = false;
   authPanel.hidden = !message;
